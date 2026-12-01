@@ -63,31 +63,31 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ article, onSelect }) =
         </div>
 
         {/* Card Body */}
-        <div className="p-5 sm:p-6 space-y-3">
-          <div className="flex items-center gap-3 text-sm text-slate-600">
+        <div className="p-4 sm:p-5 space-y-2.5">
+          <div className="flex items-center gap-3 text-xs text-slate-600">
             <span className="flex items-center gap-1.5 font-medium">
-              <Calendar className="w-4 h-4 text-emerald-600" />
+              <Calendar className="w-3.5 h-3.5 text-emerald-600" />
               {article.date}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+            <span className="w-1 h-1 rounded-full bg-slate-300" />
             <span className="flex items-center gap-1.5 font-medium truncate max-w-[140px]">
-              <User className="w-4 h-4 text-slate-400" />
+              <User className="w-3.5 h-3.5 text-slate-400" />
               {article.author}
             </span>
           </div>
 
-          <h3 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2 font-heading">
+          <h3 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2 font-heading">
             {article.title}
           </h3>
 
-          <p className="text-sm sm:text-base text-slate-600 line-clamp-3 leading-relaxed font-body">
+          <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed font-body">
             {article.excerpt}
           </p>
         </div>
       </div>
 
       {/* Card Action Footer */}
-      <div className="p-5 sm:p-6 pt-0">
+      <div className="p-4 sm:p-5 pt-0">
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-emerald-700 group-hover:text-emerald-800 transition-colors">
           <span className="group-hover:underline">Baca Selengkapnya</span>
           <div className="w-8 h-8 rounded-full bg-emerald-50 group-hover:bg-emerald-700 group-hover:text-white flex items-center justify-center transition-all duration-200">

@@ -116,7 +116,7 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
   };
 
   return (
-    <div className="space-y-12 pb-20 bg-slate-50/50 min-h-screen">
+    <div className="space-y-8 sm:space-y-10 pb-14 bg-slate-50/50 min-h-screen">
       <PageHeroBanner
         breadcrumbs={[
           { label: 'Beranda', onClick: () => setActiveTab && setActiveTab('beranda') },
@@ -139,7 +139,7 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
         imagePosition="object-[center_45%]"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* SPOTLIGHT STACKED CARD CAROUSEL (PERSIS SEPERTI DI PRESTASI) */}
         {isLoadingArticles ? (
           <div className="flex items-center justify-center py-20">
@@ -150,21 +150,21 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
             Belum ada berita atau artikel yang dipublikasikan.
           </div>
         ) : !searchQuery && featuredList.length > 0 ? (
-          <div className="bg-gradient-to-br from-[#EEFBF4] via-emerald-50/70 to-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-emerald-200/80 shadow-md relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#EEFBF4] via-emerald-50/70 to-white rounded-3xl p-5 sm:p-7 lg:p-8 border border-emerald-200/80 shadow-md relative overflow-hidden">
             {/* Ambient background glow accents */}
             <div className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full bg-emerald-300/20 blur-3xl" />
             <div className="pointer-events-none absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-amber-200/25 blur-3xl" />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               {/* Kolom Kiri: Heading & Pengantar Berita Pilihan */}
-              <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold shadow-xs">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold shadow-xs">
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <span>Sorotan Berita Pilihan</span>
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 leading-tight">
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900 leading-tight">
                     {settings?.news_spotlight_headline || (
                       <>
                         Kabar & Informasi Terkini <br className="hidden sm:inline" />
@@ -178,21 +178,21 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
                 </div>
 
                 {/* Stat Badges */}
-                <div className="grid grid-cols-3 gap-3 pt-1">
-                  <div className="bg-white/90 p-3 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-xs">
-                    <p className="text-lg sm:text-2xl font-black text-emerald-700 font-heading">{articles.length}+</p>
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                  <div className="bg-white/90 p-2.5 sm:p-3 rounded-2xl border border-emerald-100 shadow-xs">
+                    <p className="text-base sm:text-xl font-black text-emerald-700 font-heading">{articles.length}+</p>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">Artikel Terbit</p>
                   </div>
-                  <div className="bg-white/90 p-3 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-xs">
-                    <p className="text-lg sm:text-2xl font-black text-emerald-700 font-heading">
+                  <div className="bg-white/90 p-2.5 sm:p-3 rounded-2xl border border-emerald-100 shadow-xs">
+                    <p className="text-base sm:text-xl font-black text-emerald-700 font-heading">
                       {settings?.news_stat_coverage || 'Aktual'}
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
                       {settings?.news_stat_coverage_label || 'Liputan Resmi'}
                     </p>
                   </div>
-                  <div className="bg-white/90 p-3 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-xs">
-                    <p className="text-lg sm:text-2xl font-black text-amber-600 font-heading">
+                  <div className="bg-white/90 p-2.5 sm:p-3 rounded-2xl border border-emerald-100 shadow-xs">
+                    <p className="text-base sm:text-xl font-black text-amber-600 font-heading">
                       {settings?.news_stat_education || 'Edukatif'}
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
@@ -227,11 +227,11 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
         <div ref={articlesListRef} className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black font-heading text-slate-900 flex items-center gap-2">
-                <Bookmark className="w-6 h-6 text-emerald-700" />
+              <h2 className="text-xl sm:text-2xl font-black font-heading text-slate-900 flex items-center gap-2">
+                <Bookmark className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700" />
                 Daftar Artikel & Berita
               </h2>
-              <div className="text-base sm:text-lg text-slate-600 mt-1">
+              <div className="text-sm sm:text-base text-slate-600 mt-1">
                 {filteredArticles.length === 0 ? (
                   <span>Tidak ada artikel yang sesuai</span>
                 ) : totalPages > 1 ? (
@@ -272,14 +272,14 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
           </div>
 
           {/* Categories Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat.label}
                 onClick={() => setSelectedCategory(cat.label)}
-                className={`px-4 py-2 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                   selectedCategory === cat.label
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20 scale-105'
+                    ? 'bg-emerald-700 text-white shadow-sm'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300'
                 }`}
               >
@@ -367,7 +367,7 @@ export const NewsView: React.FC<NewsViewProps> = ({ onSelectArticle, setActiveTa
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
               >
                 {currentArticles.map((art) => (
                   <ArticleCard key={art.id} article={art} onSelect={onSelectArticle} />

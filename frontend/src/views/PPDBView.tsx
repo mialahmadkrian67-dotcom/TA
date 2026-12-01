@@ -150,7 +150,7 @@ export const PPDBView: React.FC<PPDBViewProps> = ({ settings: propSettings }) =>
   const logoUrl = resolveImageUrl(siteSettings.school_logo_url || '/storage/school/logo-mi-al-ahmad.png');
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-24">
+    <div className="bg-slate-50 min-h-screen pb-16">
       <PageHeroBanner
         breadcrumbs={[
           { label: 'Beranda', onClick: () => window.location.href = '/' },
@@ -188,8 +188,8 @@ export const PPDBView: React.FC<PPDBViewProps> = ({ settings: propSettings }) =>
         </div>
       </PageHeroBanner>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {(ppdbPaths.length > 0 ? ppdbPaths : [
             { id: 1, code: 'REGULER', name: 'Jalur Reguler Umum', quota: 60, description: 'Observasi kesiapan belajar mandiri dan adaptasi sosial anak.' },
             { id: 2, code: 'PRESTASI', name: 'Jalur Prestasi Sains & Seni', quota: 30, description: 'Bagi santri dengan piagam kejuaraan minimal tingkat kecamatan.' },
@@ -197,7 +197,7 @@ export const PPDBView: React.FC<PPDBViewProps> = ({ settings: propSettings }) =>
           ]).map((path, idx) => (
             <div
               key={path.id || idx}
-              className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-md hover:shadow-xl hover:border-emerald-500 transition-all duration-300 flex flex-col justify-between"
+              className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-md hover:shadow-xl hover:border-emerald-500 transition-all duration-300 flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -225,8 +225,8 @@ export const PPDBView: React.FC<PPDBViewProps> = ({ settings: propSettings }) =>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
-        <ScrollFadeUp direction="up" delay={0.1} className="text-center max-w-2xl mx-auto space-y-3 mb-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+        <ScrollFadeUp direction="up" delay={0.1} className="text-center max-w-2xl mx-auto space-y-2.5 mb-8 sm:mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100/70 px-3.5 py-1.5 rounded-full">
             Alur Pendaftaran Terpadu
           </span>
@@ -276,10 +276,10 @@ export const PPDBView: React.FC<PPDBViewProps> = ({ settings: propSettings }) =>
         </div>
       </section>
 
-      <section id="formulir-ppdb" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+      <section id="formulir-ppdb" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
         <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
           {/* Form Header */}
-          <div className="bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] p-6 sm:p-8 text-white border-b-4 border-amber-400">
+          <div className="bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#059669] p-5 sm:p-7 text-white border-b-4 border-amber-400">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md">
                 <img
@@ -302,7 +302,7 @@ export const PPDBView: React.FC<PPDBViewProps> = ({ settings: propSettings }) =>
             </div>
           </div>
 
-          <div className="p-6 sm:p-10">
+          <div className="p-5 sm:p-8">
             {successData ? (
               /* TAMPILAN SUKSES PENDAFTARAN */
               <div className="text-center py-6 space-y-6">

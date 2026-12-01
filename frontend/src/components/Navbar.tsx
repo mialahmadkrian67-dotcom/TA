@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-white border-b border-slate-200 shadow-xs">
       {/* Top Utility Header Bar */}
-      <div className="bg-gradient-to-r from-[#059669] via-[#10b981] to-[#047857] text-white text-xs sm:text-sm py-2 px-4 border-b border-emerald-900/40 hidden md:block">
+      <div className="bg-gradient-to-r from-[#059669] via-[#10b981] to-[#047857] text-white text-xs py-1.5 px-4 border-b border-emerald-900/40 hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
 
           {/* Left: Official Codes & Accreditation */}
@@ -168,14 +168,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 md:h-[70px]">
 
           {/* Brand Logo & Title */}
           <button
             onClick={() => handleNavClick('beranda')}
-            className="flex items-center gap-2.5 sm:gap-3.5 text-left group focus:outline-none cursor-pointer"
+            className="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none cursor-pointer min-w-0"
           >
-            <div className="w-10 h-12 sm:w-13 sm:h-[58px] shrink-0">
+            <div className="w-9 h-10 sm:w-11 sm:h-12 shrink-0">
               <img
                 alt={`Logo ${schoolName}`}
                 className="w-full h-full object-contain"
@@ -185,23 +185,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
               />
             </div>
-            <div>
-              <span className="block font-extrabold text-lg sm:text-2xl text-emerald-700 tracking-tight font-heading leading-none">
+            <div className="min-w-0">
+              <span className="block font-extrabold text-base sm:text-lg xl:text-xl text-emerald-700 tracking-tight font-heading leading-tight truncate">
                 {schoolName}
               </span>
-              <span className="block text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider mt-0.5 sm:mt-1 font-body">
+              <span className="block text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5 font-body truncate">
                 {schoolTagline}
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-2 lg:space-x-4">
+          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-3 shrink-0">
 
             {/* Beranda */}
             <button
               onClick={() => handleNavClick('beranda')}
-              className={`px-3 py-2 text-[15px] font-semibold transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'beranda'
                   ? 'text-emerald-700 font-bold'
                   : 'text-slate-600 hover:text-emerald-600'
@@ -219,7 +219,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <button
                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                className={`px-3 py-2 text-[15px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                className={`px-2.5 xl:px-3 py-2 text-sm xl:text-[15px] font-semibold transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   isProfileActive
                     ? 'text-emerald-700 font-bold'
                     : 'text-slate-600 hover:text-emerald-600'
@@ -268,7 +268,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Prestasi */}
             <button
               onClick={() => handleNavClick('prestasi')}
-              className={`px-3 py-2 text-[15px] font-semibold transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'prestasi'
                   ? 'text-emerald-700 font-bold'
                   : 'text-slate-600 hover:text-emerald-600'
@@ -280,7 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Berita & Artikel */}
             <button
               onClick={() => handleNavClick('artikel')}
-              className={`px-3 py-2 text-[15px] font-semibold transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'artikel'
                   ? 'text-emerald-700 font-bold'
                   : 'text-slate-600 hover:text-emerald-600'
@@ -298,7 +298,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <button
                 onClick={() => setAlumniDropdownOpen(!alumniDropdownOpen)}
-                className={`px-3 py-2 text-[15px] font-semibold transition-colors flex items-center gap-1 cursor-pointer ${
+                className={`px-2.5 xl:px-3 py-2 text-sm xl:text-[15px] font-semibold transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   isAlumniActive
                     ? 'text-emerald-700 font-bold'
                     : 'text-slate-600 hover:text-emerald-600'
@@ -347,16 +347,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Action Buttons */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenContact}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition-colors border border-slate-200 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 transition-colors border border-slate-200 cursor-pointer whitespace-nowrap"
             >
               {settings?.navbar_contact_text || 'Kontak'}
             </button>
             <button
               onClick={() => handleNavClick('ppdb')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer whitespace-nowrap ${
                 activeTab === 'ppdb'
                   ? 'bg-amber-400 text-slate-950 font-extrabold shadow-md'
                   : 'bg-gradient-to-r from-[#059669] to-[#047857] text-white hover:from-[#047857] hover:to-[#065f46]'

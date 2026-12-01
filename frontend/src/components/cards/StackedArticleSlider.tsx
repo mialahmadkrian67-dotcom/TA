@@ -60,12 +60,12 @@ export const StackedArticleSlider: React.FC<StackedArticleSliderProps> = ({
     const imgSrc = resolveImageUrl(article.imageUrl || '/storage/articles/berita-maulana-ksm.jpg');
 
     return (
-      <div className="p-4 sm:p-5 space-y-3 sm:space-y-3.5 flex flex-col justify-between h-full bg-white rounded-3xl">
-        <div className="space-y-3">
+      <div className="p-4 space-y-2.5 sm:space-y-3 flex flex-col justify-between h-full bg-white rounded-3xl">
+        <div className="space-y-2.5">
           {/* Article Thumbnail Image: Full Visibility with Ambient Backdrop */}
           <div
             onClick={() => onSelectArticle(article)}
-            className="relative rounded-2xl overflow-hidden h-40 sm:h-48 bg-slate-950 flex items-center justify-center cursor-pointer group/img select-none border border-slate-900/10 shadow-inner"
+            className="relative rounded-2xl overflow-hidden h-36 sm:h-40 bg-slate-950 flex items-center justify-center cursor-pointer group/img select-none border border-slate-900/10 shadow-inner"
             title="Klik untuk membaca artikel"
           >
             {/* Ambient blurred backdrop so any image aspect ratio fits gracefully */}
@@ -113,14 +113,14 @@ export const StackedArticleSlider: React.FC<StackedArticleSliderProps> = ({
           {/* Article Title */}
           <h4
             onClick={() => onSelectArticle(article)}
-            className="text-base sm:text-lg font-extrabold font-heading text-slate-900 line-clamp-2 leading-snug cursor-pointer hover:text-emerald-700 transition-colors"
+            className="text-sm sm:text-base font-extrabold font-heading text-slate-900 line-clamp-2 leading-snug cursor-pointer hover:text-emerald-700 transition-colors"
           >
             {article.title}
           </h4>
 
           {/* Author */}
           {article.author && (
-            <p className="text-xs sm:text-sm text-emerald-800 font-semibold flex items-center gap-1.5 truncate">
+            <p className="text-xs text-emerald-800 font-semibold flex items-center gap-1.5 truncate">
               <User className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span className="truncate">
                 Oleh {article.author} {article.authorRole ? `(${article.authorRole})` : ''}
@@ -129,7 +129,7 @@ export const StackedArticleSlider: React.FC<StackedArticleSliderProps> = ({
           )}
 
           {/* Article Excerpt */}
-          <p className="text-xs sm:text-[14px] text-slate-600 line-clamp-2 leading-relaxed font-body">
+          <p className="text-xs sm:text-[13px] text-slate-600 line-clamp-2 leading-relaxed font-body">
             {article.excerpt}
           </p>
         </div>
@@ -158,21 +158,21 @@ export const StackedArticleSlider: React.FC<StackedArticleSliderProps> = ({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative max-w-[340px] sm:max-w-sm mx-auto lg:max-w-none pr-3 sm:pr-0">
+      <div className="relative max-w-[330px] sm:max-w-[370px] lg:max-w-[390px] mx-auto pr-4 sm:pr-6">
         {/* Card 2 behind (Middle stack layer) */}
         <motion.div
           key={`next-${nextArticle.id}`}
           initial={false}
           animate={{
-            y: isMobile ? 6 : 8,
-            x: isMobile ? 8 : 18,
+            y: isMobile ? 5 : 7,
+            x: isMobile ? 8 : 14,
             scale: 0.985,
-            rotate: isMobile ? 0.8 : 1.2,
+            rotate: isMobile ? 0.8 : 1.1,
             opacity: 1,
           }}
           transition={{ type: 'spring', stiffness: 260, damping: 28, mass: 0.8 }}
           style={{ zIndex: 2 }}
-          className="absolute top-0 right-0 left-0 min-h-[440px] sm:min-h-[470px] overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-md pointer-events-none"
+          className="absolute top-0 right-4 sm:right-6 left-0 min-h-[380px] sm:min-h-[400px] overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-md pointer-events-none"
           aria-hidden="true"
         >
           {renderStackCard(nextArticle)}
@@ -183,22 +183,22 @@ export const StackedArticleSlider: React.FC<StackedArticleSliderProps> = ({
           key={`third-${thirdArticle.id}`}
           initial={false}
           animate={{
-            y: isMobile ? 12 : 16,
-            x: isMobile ? 14 : 30,
+            y: isMobile ? 10 : 14,
+            x: isMobile ? 14 : 24,
             scale: 0.97,
-            rotate: isMobile ? 1.4 : 2,
+            rotate: isMobile ? 1.4 : 1.8,
             opacity: 1,
           }}
           transition={{ type: 'spring', stiffness: 260, damping: 28, mass: 0.8 }}
           style={{ zIndex: 1 }}
-          className="absolute top-0 right-0 left-0 min-h-[440px] sm:min-h-[470px] overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm pointer-events-none"
+          className="absolute top-0 right-4 sm:right-6 left-0 min-h-[380px] sm:min-h-[400px] overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm pointer-events-none"
           aria-hidden="true"
         >
           {renderStackCard(thirdArticle)}
         </motion.div>
 
         {/* Main Front Active Card */}
-        <div className="relative z-20 min-h-[440px] sm:min-h-[470px] [perspective:1200px]">
+        <div className="relative z-20 min-h-[380px] sm:min-h-[400px] [perspective:1200px]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentArticle.id}
@@ -225,7 +225,7 @@ export const StackedArticleSlider: React.FC<StackedArticleSliderProps> = ({
       </div>
 
       {/* Slider Dots & Next Arrow Navigation */}
-      <div className="flex items-center justify-between px-2 pt-2">
+      <div className="flex items-center justify-between px-2 pt-2 max-w-[330px] sm:max-w-[370px] lg:max-w-[390px] mx-auto">
         <div className="flex items-center gap-2">
           {visibleArticles.map((_, idx) => (
             <button

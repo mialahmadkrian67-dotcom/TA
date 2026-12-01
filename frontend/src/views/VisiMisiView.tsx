@@ -103,7 +103,7 @@ export const VisiMisiView: React.FC<VisiMisiViewProps> = ({ onOpenContact, setAc
   ];
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-8 sm:space-y-10 pb-14">
       
       <PageHeroBanner
         breadcrumbs={[
@@ -117,17 +117,17 @@ export const VisiMisiView: React.FC<VisiMisiViewProps> = ({ onOpenContact, setAc
       />
 
       {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         
         {/* SEJARAH MADRASAH SECTION */}
-        <section className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs space-y-8 text-left">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <section className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-xs space-y-6 text-left">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#059669] text-xs font-bold uppercase tracking-wider border border-emerald-200/80">
                 <History className="w-3.5 h-3.5" />
                 Rekam Jejak & Kilas Sejarah
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-slate-900">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900">
                 Sejarah Singkat {schoolName}
               </h2>
             </div>
@@ -139,7 +139,7 @@ export const VisiMisiView: React.FC<VisiMisiViewProps> = ({ onOpenContact, setAc
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Narasi Sejarah */}
-            <div className="lg:col-span-7 space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-body">
+            <div className="lg:col-span-7 space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-body">
               <p>
                 <strong>Madrasah Ibtidaiyah (MI) AL-AHMAD</strong> berdiri di bawah naungan <strong>Badan Pelaksana Penyelenggara Pendidikan Ma'arif Nahdlatul Ulama (BPPPM NU) Al-Ahmad Krian</strong>, Kabupaten Sidoarjo. Kelahiran madrasah ini berakar dari tekad luhur para alim ulama, sesepuh, dan tokoh masyarakat Krian untuk mendirikan institusi pendidikan dasar Islam yang kokoh dalam akidah <em>Ahlussunnah wal Jama'ah An-Nahdliyyah</em> sekaligus unggul dalam ilmu pengetahuan dan sains modern.
               </p>
@@ -213,50 +213,50 @@ export const VisiMisiView: React.FC<VisiMisiViewProps> = ({ onOpenContact, setAc
         </section>
 
         {/* Visi Card */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs space-y-5 text-left">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-xs space-y-4 text-left">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0 border border-emerald-100 shadow-xs">
-              <Target className="w-7 h-7" />
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0 border border-emerald-100 shadow-xs">
+              <Target className="w-6 h-6" />
             </div>
             <div>
               <span className="block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#059669]">
                 Visi Utama Madrasah
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-slate-900">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900">
                 {schoolName}
               </h2>
             </div>
           </div>
-          <blockquote className="text-lg sm:text-xl lg:text-2xl font-bold font-heading text-[#059669] leading-relaxed bg-emerald-50/80 p-6 sm:p-8 rounded-2xl border border-emerald-200 text-left">
+          <blockquote className="text-base sm:text-lg lg:text-xl font-bold font-heading text-[#059669] leading-relaxed bg-emerald-50/80 p-5 sm:p-6 rounded-2xl border border-emerald-200 text-left">
             "{visionText.replace(/^["']|["']$/g, '')}"
           </blockquote>
         </div>
 
         {/* Misi & Gambar Dokumentasi */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 space-y-4">
             <div className="space-y-1.5">
-              <span className="text-sm font-bold uppercase tracking-widest text-[#059669]">
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#059669]">
                 Komitmen Strategis
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900">
+              <h2 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">
                 Misi Pendidikan Madrasah
               </h2>
             </div>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Upaya nyata {schoolName} dalam menyelenggarakan proses pembelajaran dasar berkualitas tinggi.
             </p>
 
-            <div className="space-y-4 text-sm sm:text-base">
+            <div className="space-y-3.5 text-sm">
               {missions.map((mission, idx) => (
-                <div key={idx} className="flex gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                  <div className="w-11 h-11 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0 border border-emerald-100">
+                <div key={idx} className="flex gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0 border border-emerald-100">
                     {mission.icon}
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-base sm:text-lg">{mission.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mt-1">
+                    <h3 className="font-bold text-slate-900 text-base">{mission.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
                       {mission.desc}
                     </p>
                   </div>
@@ -270,7 +270,7 @@ export const VisiMisiView: React.FC<VisiMisiViewProps> = ({ onOpenContact, setAc
               <img
                 src={visionImage || resolveImageUrl('/storage/school/plang-mi-al-ahmad.jpg')}
                 alt={`Papan Nama Resmi ${schoolName} Gedung Abu Yazid`}
-                className="w-full h-[380px] object-cover rounded-xl"
+                className="w-full h-60 sm:h-72 lg:h-80 object-cover rounded-xl"
                 onError={(e) => {
                   e.currentTarget.src = resolveImageUrl('/storage/school/plang-mi-al-ahmad.jpg');
                 }}
@@ -281,13 +281,13 @@ export const VisiMisiView: React.FC<VisiMisiViewProps> = ({ onOpenContact, setAc
         </div>
 
         {/* Nilai Fondasi Karakter Siswa */}
-        <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 space-y-6 border border-emerald-200">
-          <div className="space-y-1.5 text-left">
-            <span className="text-sm font-bold uppercase tracking-widest text-[#059669]">
+        <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 border border-emerald-200">
+          <div className="space-y-1 text-left">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#059669]">
               Fondasi Karakter
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900">Pilar Karakter Pendidikan {schoolName}</h3>
-            <p className="text-base text-slate-600">Nilai dasar yang mendasari setiap proses pengajaran dan pengasuhan di sekolah.</p>
+            <h3 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">Pilar Karakter Pendidikan {schoolName}</h3>
+            <p className="text-sm sm:text-base text-slate-600">Nilai dasar yang mendasari setiap proses pengajaran dan pengasuhan di sekolah.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">

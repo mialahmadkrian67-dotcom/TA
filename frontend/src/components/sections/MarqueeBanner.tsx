@@ -33,13 +33,13 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ announcementText }
   const allItems = [...tickerItems, ...tickerItems, ...tickerItems];
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-r from-[#047857] via-[#059669] to-[#0d9488] text-white py-4 shadow-md border-y border-emerald-600">
+    <div className="relative w-full overflow-hidden bg-gradient-to-r from-[#047857] via-[#059669] to-[#0d9488] text-white py-3 shadow-md border-y border-emerald-600">
       {/* Subtle Glow Overlay */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/15 via-transparent to-black/10" />
 
       {/* Infinite Horizontal Running Marquee */}
       <motion.div
-        className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform"
+        className="flex w-max items-center gap-6 whitespace-nowrap will-change-transform"
         animate={{
           x: ['0%', '-50%'],
         }}
@@ -51,7 +51,7 @@ export const MarqueeBanner: React.FC<MarqueeBannerProps> = ({ announcementText }
         }}
       >
         {allItems.map((item, idx) => (
-          <div key={idx} className="flex items-center gap-3 text-sm sm:text-base font-bold tracking-wide">
+          <div key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-wide">
             <span className="p-1.5 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shadow-xs">
               {item.icon}
             </span>

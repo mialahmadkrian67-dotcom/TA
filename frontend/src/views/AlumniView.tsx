@@ -57,7 +57,7 @@ export const AlumniView: React.FC<AlumniViewProps> = ({ setActiveTab, settings }
   }, []);
 
   return (
-    <div className="space-y-12 pb-16 bg-slate-50/50 min-h-screen">
+    <div className="space-y-8 sm:space-y-10 pb-14 bg-slate-50/50 min-h-screen">
       
       <PageHeroBanner
         breadcrumbs={[
@@ -92,29 +92,29 @@ export const AlumniView: React.FC<AlumniViewProps> = ({ setActiveTab, settings }
 
       {/* STAT COUNTERS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-center">
             <div className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-[#059669] font-heading">
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#059669] font-heading">
                 {settings?.alumni_stat_graduates || '3,500+'}
               </p>
-              <p className="text-sm font-bold text-slate-600 uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider">
                 {settings?.alumni_stat_graduates_label || 'Lulusan Tersebar'}
               </p>
             </div>
             <div className="space-y-1 md:border-l border-slate-100">
-              <p className="text-3xl sm:text-4xl font-extrabold text-[#059669] font-heading">
+              <p className="text-2xl sm:text-3xl font-extrabold text-[#059669] font-heading">
                 {settings?.alumni_stat_years || '45+ Tahun'}
               </p>
-              <p className="text-sm font-bold text-slate-600 uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider">
                 {settings?.alumni_stat_years_label || 'Perjalanan Pengabdian'}
               </p>
             </div>
             <div className="space-y-1 md:border-l border-slate-100">
-              <p className="text-3xl sm:text-4xl font-extrabold text-amber-600 font-heading">
+              <p className="text-2xl sm:text-3xl font-extrabold text-amber-600 font-heading">
                 {settings?.alumni_stat_network || 'Ikatan Alumni'}
               </p>
-              <p className="text-sm font-bold text-slate-600 uppercase tracking-wider">
+              <p className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider">
                 {settings?.alumni_stat_network_label || 'Jejak Silaturahmi Terjaga'}
               </p>
             </div>
@@ -224,7 +224,7 @@ export const AlumniView: React.FC<AlumniViewProps> = ({ setActiveTab, settings }
         )}
 
         {/* TESTIMONIALS */}
-        <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-8 space-y-6 border border-emerald-200">
+        <div className="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-5 sm:p-7 space-y-4 border border-emerald-200">
           <div className="flex items-center gap-2">
             <Quote className="w-6 h-6 text-emerald-600" />
             <h3 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">Kesan & Pesan Alumni</h3>

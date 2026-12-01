@@ -49,7 +49,7 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ onOpenContact, setAc
   }, []);
 
   return (
-    <div className="space-y-12 pb-16 bg-slate-50/50 min-h-screen">
+    <div className="space-y-8 sm:space-y-10 pb-14 bg-slate-50/50 min-h-screen">
       
       {/* HEADER BANNER WITH SILHOUETTE & TEACHERS PHOTO */}
       <PageHeroBanner
@@ -111,7 +111,7 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ onOpenContact, setAc
                   className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="w-full h-52 sm:h-60 bg-slate-100 overflow-hidden flex items-center justify-center">
+                    <div className="w-full h-48 sm:h-52 bg-slate-100 overflow-hidden flex items-center justify-center">
                       <img
                         src={imageSrc}
                         alt={t.name}
@@ -123,13 +123,13 @@ export const TeachersView: React.FC<TeachersViewProps> = ({ onOpenContact, setAc
                         }}
                       />
                     </div>
-                  <div className="p-4 sm:p-6 space-y-2">
+                  <div className="p-4 sm:p-5 space-y-2">
                     {t.degree && (
                       <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-[#059669] font-bold text-xs border border-emerald-100">
                         {t.degree}
                       </span>
                     )}
-                    <h3 className="font-bold text-slate-900 text-base sm:text-lg leading-snug font-heading">{t.name}</h3>
+                    <h3 className="font-bold text-slate-900 text-base leading-snug font-heading">{t.name}</h3>
                     <p className="text-xs sm:text-sm font-bold text-[#059669]">{t.role}</p>
                     {t.subjects && (
                       <p className="text-xs sm:text-sm text-slate-600 pt-1.5 border-t border-slate-100">

@@ -77,27 +77,27 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenContact, onO
   };
 
   return (
-    <footer className="bg-white border-t border-slate-200 text-slate-600 text-sm font-body pt-12 pb-8">
+    <footer className="bg-white border-t border-slate-200 text-slate-600 text-sm font-body pt-10 pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
 
           {/* Col 1: Identity, Contact, Socials, Copyright */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             {/* Logo */}
             <div className="flex items-center gap-3">
               <img
                 src={logoUrl || resolveImageUrl('/storage/school/logo-mi-al-ahmad.png')}
                 alt={`Logo ${schoolName}`}
-                className="w-14 h-14 object-contain"
+                className="w-11 h-11 object-contain shrink-0"
                 onError={(e) => {
                   e.currentTarget.src = resolveImageUrl('/storage/school/logo-mi-al-ahmad.png');
                 }}
               />
-              <div>
-                <span className="block font-bold text-xl text-slate-900 font-heading leading-tight">
+              <div className="min-w-0">
+                <span className="block font-bold text-lg text-slate-900 font-heading leading-tight">
                   {schoolName}
                 </span>
-                <span className="block text-xs text-emerald-600 font-bold uppercase tracking-wider mt-0.5">
+                <span className="block text-[11px] text-emerald-600 font-bold uppercase tracking-wider mt-0.5">
                   {schoolTagline}
                 </span>
               </div>
@@ -411,13 +411,13 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenContact, onO
             </div>
           </div>
 
-          {/* COL 4: Lokasi Sekolah (Google Maps Card - 2 cols) */}
-          <div className="lg:col-span-2 space-y-3">
+          {/* COL 4: Lokasi Sekolah (Google Maps Card - 3 cols) */}
+          <div className="lg:col-span-3 space-y-3">
             <h4 className="font-bold text-slate-900 text-base font-heading">Lokasi Sekolah</h4>
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md group bg-slate-100">
 
               {/* Maps Card Image Preview */}
-              <div className="relative h-44 w-full">
+              <div className="relative h-40 w-full">
                 <img
                   src={resolveImageUrl('/storage/school/gedung-mi-al-ahmad.jpg')}
                   alt="Lokasi Peta MI AL-AHMAD"
@@ -458,7 +458,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onOpenContact, onO
         </div>
 
         {/* Sub-Footer Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="space-y-0.5 text-center sm:text-left">
             <p className="font-medium text-slate-600">Copyright © 2026 All right reserved | MI AL-AHMAD Sidoarjo</p>
             <p className="text-slate-400">Supported by RPL SMK Krian 1 Sidoarjo</p>

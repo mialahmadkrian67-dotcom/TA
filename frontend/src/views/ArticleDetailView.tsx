@@ -57,82 +57,84 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
   };
 
   return (
-    <article className="pb-20 bg-slate-50/50 min-h-screen">
+    <article className="pb-16 bg-slate-50/50 min-h-screen">
       {/* Article Header Banner */}
-      <section className="bg-gradient-to-b from-slate-900 via-emerald-950 to-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-400">
-        <div className="max-w-4xl mx-auto space-y-6">
-          {/* Top Breadcrumb & Share Actions (integrated inside banner, non-sticky) */}
-          <div className="flex items-center justify-between pb-4 border-b border-white/10 text-sm">
-            <button
-              onClick={onBack}
-              className="inline-flex items-center gap-2 font-bold text-emerald-200 hover:text-white transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Kembali ke Berita</span>
-            </button>
+      <section className="bg-gradient-to-b from-slate-900 via-emerald-950 to-slate-900 text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-400">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-4xl space-y-5">
+            {/* Top Breadcrumb & Share Actions (integrated inside banner, non-sticky) */}
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs sm:text-sm">
+              <button
+                onClick={onBack}
+                className="inline-flex items-center gap-2 font-bold text-emerald-200 hover:text-white transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Kembali ke Berita</span>
+              </button>
 
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer backdrop-blur-xs"
-                title="Salin Tautan Berita"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Tersalin!' : 'Bagikan'}</span>
-              </button>
-              <button
-                onClick={handleShareWA}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs"
-                title="Bagikan ke WhatsApp"
-              >
-                WhatsApp
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleCopyLink}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/20 bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white transition-all cursor-pointer backdrop-blur-xs"
+                  title="Salin Tautan Berita"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
+                  <span>{copied ? 'Tersalin!' : 'Bagikan'}</span>
+                </button>
+                <button
+                  onClick={handleShareWA}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs"
+                  title="Bagikan ke WhatsApp"
+                >
+                  WhatsApp
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium">
-            <span className="px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
-              {article.category}
-            </span>
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <Calendar className="w-4 h-4 text-amber-300" />
-              {article.date}
-            </span>
-            {article.readTime && (
+            <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-medium">
+              <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
+                {article.category}
+              </span>
               <span className="flex items-center gap-1.5 text-slate-300">
-                <Clock className="w-4 h-4 text-amber-300" />
-                {article.readTime}
+                <Calendar className="w-4 h-4 text-amber-300" />
+                {article.date}
               </span>
-            )}
-            {article.sourceName && (
-              <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-200 text-xs font-semibold">
-                Sumber: {article.sourceName}
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black font-heading leading-tight text-white tracking-tight">
-            {article.title}
-          </h1>
-
-          <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-3xl">
-            {article.excerpt}
-          </p>
-
-          <div className="pt-3 flex items-center gap-3.5 border-t border-white/15">
-            <div className="w-11 h-11 rounded-full bg-emerald-700 flex items-center justify-center text-white font-bold text-base">
-              <User className="w-5 h-5" />
+              {article.readTime && (
+                <span className="flex items-center gap-1.5 text-slate-300">
+                  <Clock className="w-4 h-4 text-amber-300" />
+                  {article.readTime}
+                </span>
+              )}
+              {article.sourceName && (
+                <span className="px-3 py-1 rounded-lg bg-white/10 text-emerald-200 text-xs font-semibold">
+                  Sumber: {article.sourceName}
+                </span>
+              )}
             </div>
-            <div>
-              <p className="text-base font-bold text-white">{article.author}</p>
-              <p className="text-sm text-emerald-200 font-medium">{article.authorRole}</p>
+
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black font-heading leading-tight text-white tracking-tight">
+              {article.title}
+            </h1>
+
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-3xl">
+              {article.excerpt}
+            </p>
+
+            <div className="pt-3 flex items-center gap-3 border-t border-white/15">
+              <div className="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-white font-bold text-sm">
+                <User className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-sm sm:text-base font-bold text-white">{article.author}</p>
+                <p className="text-xs sm:text-sm text-emerald-200 font-medium">{article.authorRole}</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Main Content Layout */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Article Body */}
           <div className="lg:col-span-8 space-y-6">
@@ -141,7 +143,7 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
               <img
                 src={article.imageUrl || resolveImageUrl('/storage/articles/berita-maulana-ksm.jpg')}
                 alt={article.title}
-                className="w-full max-h-[480px] object-cover object-center"
+                className="w-full max-h-[340px] sm:max-h-[420px] object-cover object-center"
                 onError={(e) => {
                   e.currentTarget.src = resolveImageUrl('/storage/articles/berita-maulana-ksm.jpg');
                 }}
@@ -149,14 +151,14 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
             </div>
 
             {/* Content Container */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xs space-y-6">
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-5 sm:p-8 shadow-xs space-y-5">
               {/* Highlight Excerpt Lead */}
-              <div className="p-6 rounded-2xl bg-emerald-50/80 border border-emerald-100 text-emerald-950 font-semibold text-base sm:text-lg leading-relaxed">
+              <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-100 text-emerald-950 font-semibold text-sm sm:text-base leading-relaxed">
                 {article.excerpt}
               </div>
 
               {/* Body Paragraphs */}
-              <div className="space-y-6 text-slate-800 text-base sm:text-lg leading-relaxed font-body">
+              <div className="space-y-5 text-slate-800 text-sm sm:text-base leading-relaxed font-body">
                 {paragraphs.map((para, idx) => {
                   // Check if paragraph contains quote characters
                   const isQuote = para.startsWith('“') || para.startsWith('"') || para.includes('“');
@@ -164,10 +166,10 @@ export const ArticleDetailView: React.FC<ArticleDetailViewProps> = ({
                     return (
                       <div
                         key={idx}
-                        className="my-6 p-6 sm:p-7 rounded-2xl bg-slate-50 border-l-4 border-amber-400 space-y-2 relative"
+                        className="my-5 p-5 sm:p-6 rounded-2xl bg-slate-50 border-l-4 border-amber-400 space-y-2 relative"
                       >
-                        <Quote className="w-7 h-7 text-amber-500/60 mb-1" />
-                        <p className="italic text-slate-800 font-medium text-base sm:text-lg leading-relaxed">
+                        <Quote className="w-6 h-6 text-amber-500/60 mb-1" />
+                        <p className="italic text-slate-800 font-medium text-sm sm:text-base leading-relaxed">
                           {para}
                         </p>
                       </div>

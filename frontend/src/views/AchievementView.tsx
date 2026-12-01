@@ -158,7 +158,7 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
   };
 
   return (
-    <div className="space-y-12 pb-20 bg-slate-50/50 min-h-screen">
+    <div className="space-y-8 sm:space-y-10 pb-14 bg-slate-50/50 min-h-screen">
       <PageHeroBanner
         breadcrumbs={[
           { label: 'Beranda', onClick: () => setActiveTab && setActiveTab('beranda') },
@@ -193,21 +193,21 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
             Belum ada data prestasi yang dipublikasikan.
           </div>
         ) : !searchQuery && spotlightList.length > 0 ? (
-          <div className="bg-gradient-to-br from-[#EEFBF4] via-emerald-50/70 to-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-emerald-200/80 shadow-md relative overflow-hidden">
+          <div className="bg-gradient-to-br from-[#EEFBF4] via-emerald-50/70 to-white rounded-3xl p-5 sm:p-7 lg:p-8 border border-emerald-200/80 shadow-md relative overflow-hidden">
             {/* Ambient background glow accents */}
             <div className="pointer-events-none absolute -right-20 -top-20 w-80 h-80 rounded-full bg-emerald-300/20 blur-3xl" />
             <div className="pointer-events-none absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-amber-200/25 blur-3xl" />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               {/* Kolom Kiri: Heading & Pengantar Prestasi Pilihan */}
-              <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold shadow-xs">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold shadow-xs">
                   <Sparkles className="w-4 h-4 text-amber-500" />
                   <span>Sorotan Prestasi Pilihan</span>
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 leading-tight">
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900 leading-tight">
                     {settings?.achievements_spotlight_headline || (
                       <>
                         Kilau Prestasi Santri <br className="hidden sm:inline" />
@@ -221,25 +221,25 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
                 </div>
 
                 {/* Stat Badges */}
-                <div className="grid grid-cols-3 gap-3 pt-1">
-                  <div className="bg-white/90 p-3 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-xs">
-                    <p className="text-lg sm:text-2xl font-black text-emerald-700 font-heading">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                  <div className="bg-white/90 p-2.5 sm:p-3 rounded-2xl border border-emerald-100 shadow-xs">
+                    <p className="text-base sm:text-xl font-black text-emerald-700 font-heading">
                       {settings?.achievements_stat_trophies || '500+'}
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
                       {settings?.achievements_stat_trophies_label || 'Trofi Kejuaraan'}
                     </p>
                   </div>
-                  <div className="bg-white/90 p-3 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-xs">
-                    <p className="text-lg sm:text-2xl font-black text-emerald-700 font-heading">
+                  <div className="bg-white/90 p-2.5 sm:p-3 rounded-2xl border border-emerald-100 shadow-xs">
+                    <p className="text-base sm:text-xl font-black text-emerald-700 font-heading">
                       {settings?.achievements_stat_global || 'Global'}
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
                       {settings?.achievements_stat_global_label || 'Internasional'}
                     </p>
                   </div>
-                  <div className="bg-white/90 p-3 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-xs">
-                    <p className="text-lg sm:text-2xl font-black text-amber-600 font-heading">
+                  <div className="bg-white/90 p-2.5 sm:p-3 rounded-2xl border border-emerald-100 shadow-xs">
+                    <p className="text-base sm:text-xl font-black text-amber-600 font-heading">
                       {settings?.achievements_stat_favorite || 'Juara 1'}
                     </p>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
@@ -271,14 +271,14 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
         ) : null}
 
         {/* Filter & Search Controls */}
-        <div ref={achievementsGridRef} className="space-y-4 pt-4">
+        <div ref={achievementsGridRef} className="space-y-4 pt-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black font-heading text-slate-900 flex items-center gap-2">
-                <Award className="w-7 h-7 text-emerald-700" />
+              <h2 className="text-xl sm:text-2xl font-black font-heading text-slate-900 flex items-center gap-2">
+                <Award className="w-6 h-6 text-emerald-700" />
                 Semua Koleksi Prestasi Siswa
               </h2>
-              <div className="text-base sm:text-lg text-slate-600 mt-1">
+              <div className="text-sm sm:text-base text-slate-600 mt-1">
                 {filteredAchievements.length === 0 ? (
                   <span>Tidak ada prestasi yang sesuai kriteria</span>
                 ) : totalPages > 1 ? (
@@ -319,13 +319,13 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
               <button
                 key={cat.label}
                 onClick={() => { setSelectedCategory(cat.label); setSpotlightIndex(0); }}
-                className={`px-4 py-2 rounded-xl text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-2 ${selectedCategory === cat.label
-                    ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20 scale-105'
+                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${selectedCategory === cat.label
+                    ? 'bg-emerald-700 text-white shadow-sm'
                     : 'bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300'
                   }`}
               >
@@ -415,10 +415,10 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
                   <div
                     key={ach.id}
                     onClick={() => setActiveModalItem(ach)}
-                    className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+                    className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
                   >
                     <div>
-                      <div className="relative rounded-xl overflow-hidden bg-slate-50 border border-slate-100 h-64 sm:h-72 flex items-center justify-center p-2 mb-4">
+                      <div className="relative rounded-xl overflow-hidden bg-slate-50 border border-slate-100 h-48 sm:h-52 flex items-center justify-center p-2 mb-3.5">
                         <img
                           src={resolveImageUrl(ach.imageUrl || '/storage/achievements/prestasi-iksc-2025.jpg')}
                           alt={ach.title}
@@ -438,7 +438,7 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
                       <span className="text-xs font-bold text-amber-600 uppercase tracking-wider block">
                         {ach.rank || 'Juara & Prestasi'}
                       </span>
-                      <h3 className="font-extrabold font-heading text-slate-900 text-lg leading-snug line-clamp-2 mt-1">
+                      <h3 className="font-extrabold font-heading text-slate-900 text-base sm:text-lg leading-snug line-clamp-2 mt-1">
                         {ach.title}
                       </h3>
                       <p className="text-sm font-bold text-emerald-700 mt-1 line-clamp-1">
@@ -528,37 +528,37 @@ export const AchievementView: React.FC<AchievementViewProps> = ({ onOpenContact,
 
 
         {/* Call to Action SPMB Banner */}
-        <div className="bg-gradient-to-r from-emerald-800 to-teal-900 rounded-3xl p-8 sm:p-10 text-white relative overflow-hidden shadow-xl border border-emerald-600/50">
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 text-center lg:text-left max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wide">
+        <div className="bg-gradient-to-r from-emerald-800 to-teal-900 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl border border-emerald-600/50">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="space-y-2.5 text-center lg:text-left max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wide">
                 <Sparkles className="w-3.5 h-3.5" />
                 Penerimaan Siswa Baru (SPMB)
               </span>
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-white">
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-white">
                 Wujudkan Potensi & Prestasi Ananda Bersama MI AL-AHMAD
               </h3>
-              <p className="text-emerald-100 text-base sm:text-lg leading-relaxed">
+              <p className="text-emerald-100 text-sm sm:text-base leading-relaxed">
                 Kami siap mendampingi putra-putri Anda meraih keunggulan akademik, tahfidz Al-Qur'an, dan bakat kejuaraan di lingkungan belajar yang nyaman dan islami.
               </p>
 
               {/* Kontak SPMB Resmi dari Poster */}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm font-semibold text-emerald-200">
-                <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm font-semibold text-emerald-200">
+                <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
                   <PhoneCall className="w-4 h-4 text-amber-300" />
                   <span>Bu Nurul: <strong>082142516613</strong></span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
+                <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15">
                   <PhoneCall className="w-4 h-4 text-amber-300" />
                   <span>Pak Fikri: <strong>085812645357</strong></span>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
               <button
                 onClick={onOpenContact}
-                className="px-7 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-base transition-all shadow-lg hover:shadow-xl active:scale-95 cursor-pointer text-center flex items-center justify-center gap-2"
+                className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base transition-all shadow-lg hover:shadow-xl active:scale-95 cursor-pointer text-center flex items-center justify-center gap-2"
               >
                 <span>Daftar / Konsultasi PPDB</span>
                 <ChevronRight className="w-5 h-5" />

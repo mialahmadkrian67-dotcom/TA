@@ -124,7 +124,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   };
 
   return (
-    <div className="space-y-0 pb-16">
+    <div className="space-y-0 pb-12">
       {settings.section_hero_visible !== 'false' && (
         <HeroSection 
           setActiveTab={setActiveTab} 
@@ -161,7 +161,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {settings.section_facilities_visible !== 'false' && (
         <section
           id="fasilitas-section"
-          className="relative bg-gradient-to-b from-[#EEFBF4] via-[#F4FCF7] to-[#EEFBF4] py-20 lg:py-24 border-y border-emerald-100/70 overflow-hidden"
+          className="relative bg-gradient-to-b from-[#EEFBF4] via-[#F4FCF7] to-[#EEFBF4] py-12 sm:py-16 border-y border-emerald-100/70 overflow-hidden"
         >
           {/* Subtle Watermark Islamic Arabesque Vector Pattern */}
           <svg
@@ -199,19 +199,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="pointer-events-none absolute -right-20 bottom-1/4 h-80 w-80 rounded-full bg-teal-100/50 blur-3xl" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-96 w-[700px] rounded-full bg-white/60 blur-3xl" />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-10">
             {/* Header */}
-            <ScrollFadeUp direction="up" delay={0.1} className="text-center max-w-2xl mx-auto space-y-3">
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-emerald-800 bg-white/90 px-4 py-1.5 rounded-full border border-emerald-200 shadow-xs">
-                <Sparkles className="w-4 h-4 text-emerald-600" />
+            <ScrollFadeUp direction="up" delay={0.1} className="text-center max-w-2xl mx-auto space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-800 bg-white/90 px-3.5 py-1 rounded-full border border-emerald-200 shadow-xs">
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
                 Fasilitas Lengkap & Modern
               </span>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 tracking-tight leading-tight">
                 Lingkungan Belajar <span className="text-emerald-700">Kondusif & Terpadu</span>
               </h2>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-body">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-body">
                 Fasilitas pendukung pembelajaran dikembangkan untuk menunjang potensi akademik,
                 keagamaan Al-Qur'an, dan minat bakat setiap murid.
               </p>
@@ -220,18 +220,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {/* Facility Cards Grid */}
             <StaggerContainer
               staggerDelay={0.08}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
             >
               {facilities.map((fac) => (
                 <StaggerItem key={fac.id}>
                   <motion.div
                     whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                    className="h-full bg-white rounded-2xl border border-slate-200/90 p-7 shadow-xs hover:border-emerald-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+                    className="h-full bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:border-emerald-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
                   >
-                    <div className="space-y-4">
+                    <div className="space-y-3.5">
                       <div className="flex items-center justify-between">
-                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:to-teal-600 group-hover:text-white transition-all duration-300 shadow-xs">
-                          {facilityIcons[fac.iconName] || <Building2 className="w-6 h-6" />}
+                        <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 group-hover:bg-gradient-to-r group-hover:from-emerald-600 group-hover:to-teal-600 group-hover:text-white transition-all duration-300 shadow-xs">
+                          {facilityIcons[fac.iconName] || <Building2 className="w-5 h-5" />}
                         </div>
                         <span className="text-xs font-semibold text-slate-400 group-hover:text-emerald-700 transition-colors uppercase tracking-wider">
                           Sarana
@@ -239,16 +239,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       </div>
 
                       <div>
-                        <h3 className="font-extrabold text-slate-900 text-xl font-heading group-hover:text-emerald-700 transition-colors">
+                        <h3 className="font-extrabold text-slate-900 text-lg font-heading group-hover:text-emerald-700 transition-colors">
                           {fac.title}
                         </h3>
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-body mt-2">
+                        <p className="text-sm text-slate-600 leading-relaxed font-body mt-1.5">
                           {fac.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-4 mt-3 border-t border-slate-100/80 flex items-center justify-between text-sm font-bold text-slate-500 group-hover:text-emerald-700 transition-colors">
+                    <div className="pt-3.5 mt-3 border-t border-slate-100/80 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-500 group-hover:text-emerald-700 transition-colors">
                       <span>Standar Mutu Madrasah</span>
                       <div className="w-6 h-6 rounded-full bg-slate-50 group-hover:bg-emerald-50 text-slate-400 group-hover:text-emerald-700 flex items-center justify-center transition-colors">
                         <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -264,27 +264,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Prestasi Gemilang Terkini */}
       {settings.section_achievements_visible !== 'false' && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-8">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 space-y-6 sm:space-y-8">
           <ScrollFadeUp
             direction="up"
             delay={0.1}
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4"
           >
             <div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 shadow-xs">
-                <Trophy className="w-4 h-4 text-amber-500" />
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-xs">
+                <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500" />
                 #JAWARA • Rekam Jejak Prestasi
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 mt-2">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900 mt-2">
                 Prestasi Gemilang Siswa Terkini
               </h2>
-              <p className="text-base sm:text-lg text-slate-600 mt-1">
+              <p className="text-sm sm:text-base text-slate-600 mt-1">
                 Pencapaian membanggakan santri MI AL-AHMAD di kancah daerah, regional hingga internasional
               </p>
             </div>
             <button
               onClick={() => setActiveTab('prestasi')}
-              className="text-sm sm:text-base font-bold text-white bg-emerald-700 hover:bg-emerald-800 px-5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 self-start sm:self-auto"
+              className="text-xs sm:text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 self-start sm:self-auto"
             >
               <span>Lihat Semua Prestasi ({achievements.length})</span>
               <ChevronRight className="w-4 h-4" />
@@ -303,7 +303,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   className="h-full bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg hover:border-emerald-400 transition-all duration-300 flex flex-col justify-between cursor-pointer group"
                 >
                   <div>
-                    <div className="relative aspect-square w-full bg-slate-100 overflow-hidden">
+                    <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
                       <img
                         src={ach.imageUrl || resolveImageUrl('/storage/achievements/prestasi-iksc-2025.jpg')}
                         alt={ach.title}
@@ -322,23 +322,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         <ChevronRight className="w-4 h-4" />
                       </div>
                     </div>
-                    <div className="p-5 sm:p-6 space-y-2.5">
+                    <div className="p-4 sm:p-5 space-y-2">
                       <span className="text-xs font-bold text-amber-600 uppercase tracking-wider">
                         {ach.rank || 'Prestasi'}
                       </span>
-                      <h3 className="font-extrabold text-slate-900 text-lg sm:text-xl leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2">
+                      <h3 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug group-hover:text-emerald-700 transition-colors line-clamp-2">
                         {ach.title}
                       </h3>
-                      <p className="text-sm font-bold text-emerald-800">
+                      <p className="text-xs sm:text-sm font-bold text-emerald-800">
                         {ach.winner}
                       </p>
-                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
                         {ach.description}
                       </p>
                     </div>
                   </div>
-                  <div className="p-5 sm:p-6 pt-0">
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-emerald-700 group-hover:translate-x-1 transition-transform">
+                  <div className="p-4 sm:p-5 pt-0">
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-emerald-700 group-hover:translate-x-1 transition-transform">
                       <span>Buka Rincian</span>
                       <ChevronRight className="w-4 h-4" />
                     </div>
@@ -352,23 +352,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Berita & Artikel */}
       {settings.section_articles_visible !== 'false' && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-8">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 space-y-6 sm:space-y-8">
           <ScrollFadeUp
             direction="up"
             delay={0.1}
-            className="flex items-center justify-between border-b border-slate-200 pb-4"
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4"
           >
             <div>
-              <span className="text-sm font-bold uppercase tracking-wider text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-xs">
+                <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
                 Kabar Madrasah
               </span>
-              <h2 className="text-2xl font-bold font-heading text-slate-900">
-                Berita & Artikel Terkini
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900 mt-2">
+                Berita &amp; Artikel Terkini
               </h2>
             </div>
             <button
               onClick={() => setActiveTab('artikel')}
-              className="text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1 cursor-pointer transition-colors shrink-0 self-start sm:self-auto"
             >
               Lihat Semua Berita
               <ChevronRight className="w-4 h-4" />
@@ -395,21 +396,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Kisah & Jejak Alumni */}
       {alumniList.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-8">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 space-y-6 sm:space-y-8">
           <ScrollFadeUp
             direction="up"
             delay={0.1}
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4"
           >
             <div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 shadow-xs">
-                <GraduationCap className="w-4 h-4 text-emerald-600" />
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-xs">
+                <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" />
                 #LULUSAN • Rekam Jejak Alumni
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 mt-2">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-heading text-slate-900 mt-2">
                 Inspirasi & Kisah Alumni
               </h2>
-              <p className="text-base sm:text-lg text-slate-600 mt-1">
+              <p className="text-sm sm:text-base text-slate-600 mt-1">
                 Kiprah santri dan lulusan MI AL-AHMAD yang berkontribusi bagi masyarakat dan bangsa
               </p>
             </div>
@@ -419,7 +420,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   setActiveTab('alumni');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="text-sm sm:text-base font-bold text-white bg-emerald-700 hover:bg-emerald-800 px-5 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 self-start sm:self-auto"
+                className="text-xs sm:text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer transition-all shadow-xs shrink-0 self-start sm:self-auto"
               >
                 <span>Lihat Semua Alumni</span>
                 <ChevronRight className="w-4 h-4" />
@@ -494,7 +495,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </StaggerContainer>
 
           {/* CTA Form Alumni Banner */}
-          <div className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+          <div className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 rounded-2xl p-5 sm:p-7 text-white flex flex-col sm:flex-row items-center justify-between gap-5 shadow-md">
             <div className="space-y-1.5 text-center sm:text-left">
               <h3 className="text-lg sm:text-xl font-bold font-heading">
                 Apakah Anda Alumni MI AL-AHMAD?

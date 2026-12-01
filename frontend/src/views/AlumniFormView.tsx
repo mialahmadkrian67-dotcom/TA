@@ -173,7 +173,7 @@ export const AlumniFormView: React.FC<AlumniFormViewProps> = ({ setActiveTab, se
   };
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-8 sm:space-y-10 pb-14">
 
       {/* HEADER BANNER */}
       <PageHeroBanner
@@ -211,7 +211,7 @@ export const AlumniFormView: React.FC<AlumniFormViewProps> = ({ setActiveTab, se
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           {/* LEFT FORM (8 COLS) */}
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
 
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
